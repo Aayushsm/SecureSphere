@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+
+# Database
+instance/
+*.db
+
+# Environment variables (contains secrets!)
+.env
+
+# Uploads folder (user files, not code)
+uploads/

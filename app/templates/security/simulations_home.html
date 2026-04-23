@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Ethical Hacking Simulations</h2>
+  <p>Safe, educational simulations for understanding attack patterns and defenses.</p>
+</section>
+
+<section class="card" style="margin-top:14px;">
+  <ul>
+    <li><a href="{{ url_for('main.sqli_simulation') }}">SQL Injection Simulation</a></li>
+    <li><a href="{{ url_for('main.brute_force_simulation') }}">Brute-Force Simulation</a></li>
+    <li><a href="{{ url_for('main.simulation_history') }}">My Simulation History</a></li>
+  </ul>
+</section>
+{% endblock %}

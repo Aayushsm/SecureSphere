@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Brute-Force Simulation</h2>
+  <p>Simulate repeated login attempts and evaluate lockout threshold behavior.</p>
+
+  <form method="POST" class="form">
+    {{ form.hidden_tag() }}
+    <label>{{ form.attempts.label }}</label>
+    {{ form.attempts(class="input", placeholder="e.g. 7") }}
+    {{ form.submit(class="btn") }}
+  </form>
+</section>
+
+{% if result %}
+<section class="card" style="margin-top:14px;">
+  <h3>Result</h3>
+  <p><strong>Attempts:</strong> {{ result.attempts }}</p>
+  <p><strong>Threshold:</strong> {{ result.threshold }}</p>
+  <p><strong>Would be blocked:</strong> {{ "Yes" if result.blocked else "No" }}</p>
+  <p><strong>Notes:</strong> {{ result.notes }}</p>
+</section>
+{% endif %}
+{% endblock %}

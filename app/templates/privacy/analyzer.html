@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Privacy Risk Analyzer</h2>
+  <p>Evaluate your current sharing behavior and get a risk score.</p>
+
+  <form method="POST" class="form">
+    {{ form.hidden_tag() }}
+
+    <label>{{ form.profile_visibility.label }}</label>
+    {{ form.profile_visibility(class="input") }}
+
+    <div style="margin-top:10px;">
+      <p><strong>Data Sharing Signals</strong></p>
+      <label>{{ form.shared_email() }} {{ form.shared_email.label.text }}</label><br>
+      <label>{{ form.shared_phone() }} {{ form.shared_phone.label.text }}</label><br>
+      <label>{{ form.shared_location() }} {{ form.shared_location.label.text }}</label><br>
+      <label>{{ form.shared_birthday() }} {{ form.shared_birthday.label.text }}</label><br>
+      <label>{{ form.shared_documents() }} {{ form.shared_documents.label.text }}</label>
+    </div>
+
+    <label style="margin-top:10px;">{{ form.notes.label }}</label>
+    {{ form.notes(class="input", rows="4", placeholder="Any extra context...") }}
+
+    {{ form.submit(class="btn") }}
+  </form>
+</section>
+
+{% if result %}
+<section class="card" style="margin-top:14px;">
+  <h3>Analysis Result</h3>
+  <p><strong>Risk Score:</strong> {{ result.score }}/100</p>
+  <p><strong>Risk Level:</strong> {{ result.level|upper }}</p>
+
+  <p><strong>Reasons:</strong></p>
+  <ul>
+    {% for r in result.reasons %}
+      <li>{{ r }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

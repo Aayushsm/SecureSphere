@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Privacy Settings</h2>
+  <p>Control who can see your profile and your posts.</p>
+
+  <form method="POST" class="form">
+    {{ form.hidden_tag() }}
+
+    <label>{{ form.profile_visibility.label }}</label>
+    {{ form.profile_visibility(class="input") }}
+
+    <label>{{ form.default_post_visibility.label }}</label>
+    {{ form.default_post_visibility(class="input") }}
+
+    {{ form.submit(class="btn") }}
+  </form>
+</section>
+{% endblock %}

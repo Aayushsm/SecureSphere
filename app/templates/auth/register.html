@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Create Account</h2>
+  <form method="POST" class="form">
+    {{ form.hidden_tag() }}
+
+    <label>Username</label>
+    {{ form.username(class="input") }}
+
+    <label>Email</label>
+    {{ form.email(class="input") }}
+
+    <label>Password</label>
+    {{ form.password(class="input") }}
+
+    <label>Confirm Password</label>
+    {{ form.confirm_password(class="input") }}
+
+    <div class="checkbox-row">
+      {{ form.twofa_enabled() }} {{ form.twofa_enabled.label }}
+    </div>
+
+    {{ form.submit(class="btn") }}
+  </form>
+</section>
+{% endblock %}

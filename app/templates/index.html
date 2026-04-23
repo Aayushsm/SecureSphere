@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Welcome to SecureSphere</h1>
+  <p>
+    SecureSphere is now running with core modules:
+    authentication, encrypted messaging, secure uploads, security monitoring,
+    ethical attack simulations, and privacy risk analysis.
+  </p>
+
+  <div class="hero-actions">
+    <a class="btn" href="{{ url_for('main.feed') }}">Go to Feed</a>
+    <a class="btn btn-outline" href="{{ url_for('main.privacy_analyzer') }}">Run Privacy Analyzer</a>
+  </div>
+</section>
+
+<section class="grid-cards">
+  <article class="feature-card">
+    <h3>🔐 Security</h3>
+    <p>Login protection, OTP flows, account lockout, and activity tracking.</p>
+  </article>
+  <article class="feature-card">
+    <h3>💬 Encrypted Messaging</h3>
+    <p>Private chat messages are encrypted before storage.</p>
+  </article>
+  <article class="feature-card">
+    <h3>📁 Secure Uploads</h3>
+    <p>Extension filtering, file-size limits, secure filenames, and logging.</p>
+  </article>
+  <article class="feature-card">
+    <h3>🧪 Simulations</h3>
+    <p>Safe SQLi and brute-force simulations for ethical security learning.</p>
+  </article>
+  <article class="feature-card">
+    <h3>🛡️ Privacy Tools</h3>
+    <p>Privacy analyzer and dashboard for risk awareness.</p>
+  </article>
+</section>
+{% endblock %}

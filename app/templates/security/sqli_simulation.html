@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>SQL Injection Simulation</h2>
+  <p>Enter a payload to test detection rules. This does NOT execute SQL.</p>
+
+  <form method="POST" class="form">
+    {{ form.hidden_tag() }}
+    <label>{{ form.payload.label }}</label>
+    {{ form.payload(class="input", rows="5", placeholder="' OR '1'='1 --") }}
+    {{ form.submit(class="btn") }}
+  </form>
+</section>
+
+{% if result %}
+<section class="card" style="margin-top:14px;">
+  <h3>Result</h3>
+  <p><strong>Payload:</strong> {{ result.payload }}</p>
+  <p><strong>Blocked:</strong> {{ "Yes" if result.blocked else "No" }}</p>
+  <p><strong>Reason:</strong> {{ result.reason }}</p>
+</section>
+{% endif %}
+{% endblock %}

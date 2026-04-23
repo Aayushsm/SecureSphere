@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Privacy Dashboard</h2>
+  <p>Your recent privacy analysis history.</p>
+</section>
+
+<section class="card" style="margin-top:14px;">
+  <h3>Summary</h3>
+  <p><strong>Warning-level events:</strong> {{ high_count }} |
+     <strong>Info-level events:</strong> {{ low_count }}</p>
+</section>
+
+<section class="card" style="margin-top:14px;">
+  <h3>Recent Analyzer Events</h3>
+  {% if events %}
+    <ul>
+      {% for e in events %}
+        <li>
+          {{ e.created_at.strftime('%Y-%m-%d %H:%M:%S') }} —
+          <strong>{{ e.event_status }}</strong><br>
+          <small>{{ e.details }}</small>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No privacy analysis events yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

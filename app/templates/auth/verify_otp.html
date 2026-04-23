@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Verify OTP</h2>
+  <p>Enter the 6-digit simulated OTP shown in the flash message.</p>
+  <form method="POST" class="form">
+    {{ form.hidden_tag() }}
+
+    <label>OTP</label>
+    {{ form.otp_code(class="input", placeholder="6-digit code") }}
+
+    {{ form.submit(class="btn") }}
+  </form>
+</section>
+{% endblock %}

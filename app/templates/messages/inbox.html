@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Messages</h2>
+  <p>Select a user to start a secure conversation.</p>
+</section>
+
+<section class="card" style="margin-top: 14px;">
+  {% if users %}
+    <ul style="list-style: none; padding: 0;">
+      {% for user in users %}
+        <li style="margin: 10px 0;">
+          <a href="{{ url_for('main.chat', user_id=user.id) }}">
+            💬 Chat with @{{ user.username }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No other users found.</p>
+  {% endif %}
+</section>
+{% endblock %}

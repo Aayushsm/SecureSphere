@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Admin Security Dashboard</h2>
+  <p>Centralized monitoring of platform security logs.</p>
+</section>
+
+<section class="card" style="margin-top: 14px;">
+  <h3>Summary</h3>
+  <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; margin-top:10px;">
+    <div style="background:#eff6ff; padding:12px; border-radius:8px;"><strong>Total Logs:</strong><br>{{ total_logs }}</div>
+    <div style="background:#fef3c7; padding:12px; border-radius:8px;"><strong>Warnings:</strong><br>{{ warning_count }}</div>
+    <div style="background:#fee2e2; padding:12px; border-radius:8px;"><strong>Critical:</strong><br>{{ critical_count }}</div>
+    <div style="background:#ede9fe; padding:12px; border-radius:8px;"><strong>Failed Logins:</strong><br>{{ failed_logins }}</div>
+  </div>
+</section>
+
+<section class="card" style="margin-top: 14px;">
+  <h3>Filters</h3>
+  <form method="GET" class="form">
+    <label>Severity Level</label>
+    <select name="level" class="input">
+      <option value="" {% if not selected_level %}selected{% endif %}>All</option>
+      <option value="info" {% if selected_level == "info" %}selected{% endif %}>Info</option>
+      <option value="warning" {% if selected_level == "warning" %}selected{% endif %}>Warning</option>
+      <option value="critical" {% if selected_level == "critical" %}selected{% endif %}>Critical</option>
+    </select>
+
+    <label>Event Type Contains</label>
+    <input type="text" name="event" class="input" value="{{ selected_event }}" placeholder="e.g. login_failed">
+
+    <button type="submit" class="btn">Apply Filters</button>
+  </form>
+</section>
+
+<section class="card" style="margin-top: 14px;">
+  <h3>Latest Security Logs</h3>
+  {% if logs %}
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse: collapse;">
+        <thead>
+          <tr>
+            <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">Time</th>
+            <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">User ID</th>
+            <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">Event</th>
+            <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">Status</th>
+            <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">IP</th>
+            <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for log in logs %}
+          <tr>
+            <td style="padding:8px;">{{ log.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            <td style="padding:8px;">{{ log.user_id or "-" }}</td>
+            <td style="padding:8px;">{{ log.event_type }}</td>
+            <td style="padding:8px;">{{ log.event_status }}</td>
+            <td style="padding:8px;">{{ log.ip_address or "-" }}</td>
+            <td style="padding:8px;">{{ log.details or "-" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No logs found for selected filters.</p>
+  {% endif %}
+</section>
+{% endblock %}

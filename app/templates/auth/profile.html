@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>My Profile</h2>
+  <p><strong>Username:</strong> {{ current_user.username }}</p>
+  <p><strong>Email:</strong> {{ current_user.email }}</p>
+  <p><strong>2FA Enabled:</strong> {{ "Yes" if current_user.twofa_enabled else "No" }}</p>
+
+  <hr style="margin: 16px 0;">
+
+  <h3>Privacy Overview</h3>
+  <p><strong>Profile Visibility:</strong> {{ current_user.profile_visibility }}</p>
+  <p><strong>Default Post Visibility:</strong> {{ current_user.default_post_visibility }}</p>
+  <p><strong>Role:</strong> {{ "Admin" if current_user.is_admin else "User" }}</p>
+
+  <hr style="margin: 16px 0;">
+  <h3>My Activity</h3>
+  <p><strong>Total Posts:</strong> {{ my_posts_count }}</p>
+
+  <p style="margin-top: 12px;">
+    <a href="{{ url_for('main.privacy_settings') }}">⚙️ Edit Privacy Settings</a>
+  </p>
+</section>
+{% endblock %}

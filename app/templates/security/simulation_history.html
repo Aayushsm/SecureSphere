@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>My Simulation History</h2>
+  <p>Recent ethical hacking simulation logs.</p>
+</section>
+
+<section class="card" style="margin-top:14px;">
+  {% if rows %}
+    <table style="width:100%; border-collapse:collapse;">
+      <thead>
+        <tr>
+          <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">Time</th>
+          <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">Type</th>
+          <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">Payload</th>
+          <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">Blocked</th>
+          <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td style="padding:8px;">{{ r.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+          <td style="padding:8px;">{{ r.attack_type }}</td>
+          <td style="padding:8px;">{{ r.payload or "-" }}</td>
+          <td style="padding:8px;">{{ "Yes" if r.blocked else "No" }}</td>
+          <td style="padding:8px;">{{ r.notes or "-" }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No simulation logs yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

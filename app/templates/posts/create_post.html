@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Create Post</h2>
+  <form method="POST" class="form">
+    {{ form.hidden_tag() }}
+
+    <label>{{ form.content.label }}</label>
+    {{ form.content(class="input", rows="5", placeholder="Share something safely...") }}
+
+    <label>{{ form.visibility.label }}</label>
+    {{ form.visibility(class="input") }}
+
+    {{ form.submit(class="btn") }}
+  </form>
+</section>
+{% endblock %}

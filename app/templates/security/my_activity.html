@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>My Security Activity</h2>
+  <p>Recent authentication and security actions for your account.</p>
+</section>
+
+<section class="card" style="margin-top: 14px;">
+  {% if logs %}
+    <table style="width:100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">Time</th>
+          <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">Event</th>
+          <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">Status</th>
+          <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">IP</th>
+          <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td style="padding:8px;">{{ log.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+          <td style="padding:8px;">{{ log.event_type }}</td>
+          <td style="padding:8px;">{{ log.event_status }}</td>
+          <td style="padding:8px;">{{ log.ip_address or "-" }}</td>
+          <td style="padding:8px;">{{ log.details or "-" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No activity logs yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
